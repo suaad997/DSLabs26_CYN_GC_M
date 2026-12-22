@@ -54,6 +54,21 @@ public E removeFirst(){
     size--;
     return delete;
 }
+public E removeLast(){
+    if (isEmpty())return null;
+    E delete =tail.getData();
+    if(tail==tail.getNext())
+        tail=null;
+    else {
+        Node<E> temp=tail.getNext();
+        while (temp.getNext()!=tail){
+            temp=temp.getNext();
+        }temp.setNext(tail.getNext());
+        tail=temp;
+    }
+size--;
+return delete;
+}
 public void display(){
     if (isEmpty())return;
     Node<E> temp=tail.getNext();
