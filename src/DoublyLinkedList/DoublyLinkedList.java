@@ -39,7 +39,32 @@ public void addLast(E data){
     }
 private E remove(Node<E> deletedNode){
     if (isEmpty())return null;
+    E delete=deletedNode.getData();
+    Node<E> p=deletedNode.getPrev();
+    Node<E> n=deletedNode.getNext();
+    p.setNext(n);
+    n.setPrev(p);
 
+    size--;
+    return delete;
+}
+public E removeFirst(){
+    if (isEmpty())return null;
+    return remove(header.getNext());
+}
+public E removeLast(){
+    if (isEmpty())return null;
+    return remove(trailer.getPrev());
+    }
+public void display(){
+    if (isEmpty())return;
+    Node<E> temp=header.getNext();
+    System.out.print("null<---header<--->");
+    while (temp!=trailer){
+        System.out.print(temp.getData()+"<-->");
+        temp=temp.getNext();
+    }
+    System.out.println("trailer--->null");
 
 }
 
